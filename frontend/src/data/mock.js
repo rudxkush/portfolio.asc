@@ -129,7 +129,7 @@ export const portfolioData = {
       technologies: ["HTML5", "CSS3", "JavaScript", "WebGL2", "GLSL"],
       links: {
         github: null,
-        demo: "#"
+        demo: "https://rudxkush.github.io/Portfolio/content.html"
       },
       architecture: {
         type: "3D Web Application",
