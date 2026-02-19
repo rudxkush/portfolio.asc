@@ -96,6 +96,7 @@ from fastapi.responses import FileResponse
 frontend_build = ROOT_DIR.parent / "frontend" / "build"
 
 if frontend_build.exists():
+    app.mount("/images", StaticFiles(directory=str(frontend_build / "images")), name="images")
     app.mount("/static", StaticFiles(directory=str(frontend_build / "static")), name="static")
 
     @app.get("/{full_path:path}")
