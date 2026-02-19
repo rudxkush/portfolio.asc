@@ -87,3 +87,28 @@ logger = logging.getLogger(__name__)
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
+
+
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+# Serve frontend static files
+frontend_build = ROOT_DIR.parent / "frontend" / "build"
+
+if frontend_build.exists():
+    app.mount("/static", StaticFiles(directory=str(frontend_build / "static")), name="static")
+
+    @app.get("/{full_path:path}")
+    async def serve_frontend(full_path: str):
+        return FileResponse(str(frontend_build / "index.html"))
+    
+# To debug route temporarily
+@api_router.get("/debug-path")
+async def debug_path():
+    build_path = ROOT_DIR.parent / "frontend" / "build"
+    return {
+        "root_dir": str(ROOT_DIR),
+        "build_path": str(build_path),
+        "build_exists": build_path.exists(),
+        "index_exists": (build_path / "index.html").exists()
+    }
